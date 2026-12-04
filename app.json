@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "moneyPocket",
+    "slug": "moneyPocket",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/image.png",
+    "scheme": "moneypocket",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.samaresh.moneypocket"
+    },
+    "android": {
+      "package": "com.samaresh.moneypocket",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/image.png",
+      "output": "single"
+    },
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/image.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}
