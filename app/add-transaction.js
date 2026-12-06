@@ -1,6 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -12,13 +11,24 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
-import { Feather } from "@expo/vector-icons";
-import DateTimePicker from "@react-native-community/datetimepicker";
 import * as Haptics from "expo-haptics";
 import { format } from "date-fns";
+import Feather from "../components/Icon";
+import Button from "../components/Button";
 import { useAddTransaction } from "../hooks/useTransactions";
 import { colors, CURRENCY, EXPENSE_CATEGORIES, INCOME_CATEGORIES, radius } from "../theme";
-import Button from "../components/Button";
+
+// The native date picker does not exist on web, so load it only on Android / iOS.
+const DateTimePicker = Platform.OS === "web" ? null : require("@react-native-community/datetimepicker").default;
+
+const buzz = (fn) => {
+  try {
+    if (Platform.OS !== "web") fn();
+  } catch {}
+};
+
+// Works when the page is opened directly by URL on web (no history to go back to).
+const close = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
 export default function AddTransaction() {
   const params = useLocalSearchParams();
@@ -30,32 +40,36 @@ export default function AddTransaction() {
   const [note, setNote] = useState("");
   const [date, setDate] = useState(new Date());
   const [showPicker, setShowPicker] = useState(false);
+  const [error, setError] = useState("");
 
   const categories = type === "expense" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
   const accent = type === "expense" ? colors.expense : colors.income;
 
   const switchType = (next) => {
-    Haptics.selectionAsync();
+    buzz(() => Haptics.selectionAsync());
     setType(next);
     setCategory(null);
+    setError("");
   };
 
   const onAmountChange = (text) => {
     const clean = text.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
     const [whole, decimals] = clean.split(".");
     setAmount(decimals !== undefined ? `${whole}.${decimals.slice(0, 2)}` : clean);
+    setError("");
   };
 
   const onSave = async () => {
     const value = parseFloat(amount);
-    if (!value || value <= 0) return Alert.alert("Enter an amount", "Amount must be greater than zero.");
-    if (!category) return Alert.alert("Pick a category", "Choose a category for this transaction.");
+    if (!value || value <= 0) return setError("Enter an amount greater than zero.");
+    if (!category) return setError("Pick a category.");
+    setError("");
     try {
       await add.mutateAsync({ type, amount: value, category, note: note.trim(), date: date.toISOString() });
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      router.back();
+      buzz(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
+      close();
     } catch (e) {
-      Alert.alert("Couldn't save", e?.message || "Something went wrong.");
+      setError(e?.message || "Could not save. Please try again.");
     }
   };
 
@@ -64,13 +78,12 @@ export default function AddTransaction() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <View style={styles.header}>
           <Text style={styles.title}>New transaction</Text>
-          <Pressable onPress={() => router.back()} style={styles.close} hitSlop={10}>
+          <Pressable onPress={close} style={styles.close} hitSlop={10}>
             <Feather name="x" size={20} color={colors.text} />
           </Pressable>
         </View>
 
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          {/* Type toggle */}
           <View style={styles.toggle}>
             {["expense", "income"].map((t) => (
               <Pressable
@@ -85,22 +98,19 @@ export default function AddTransaction() {
             ))}
           </View>
 
-          {/* Amount */}
           <View style={styles.amountWrap}>
             <Text style={[styles.currency, { color: accent }]}>{CURRENCY}</Text>
             <TextInput
               value={amount}
               onChangeText={onAmountChange}
               placeholder="0"
-              placeholderTextColor={colors.border}
+              placeholderTextColor="#C9CCD5"
               keyboardType="decimal-pad"
               style={[styles.amountInput, { color: accent }]}
-              autoFocus
               maxLength={12}
             />
           </View>
 
-          {/* Categories */}
           <Text style={styles.label}>Category</Text>
           <View style={styles.grid}>
             {categories.map((c) => {
@@ -109,8 +119,9 @@ export default function AddTransaction() {
                 <Pressable
                   key={c.name}
                   onPress={() => {
-                    Haptics.selectionAsync();
+                    buzz(() => Haptics.selectionAsync());
                     setCategory(c.name);
+                    setError("");
                   }}
                   style={[styles.catItem, active && { borderColor: c.color, backgroundColor: c.color + "14" }]}
                 >
@@ -125,26 +136,45 @@ export default function AddTransaction() {
             })}
           </View>
 
-          {/* Date */}
           <Text style={styles.label}>Date</Text>
-          <Pressable style={styles.field} onPress={() => setShowPicker((s) => !s)}>
-            <Feather name="calendar" size={18} color={colors.muted} />
-            <Text style={styles.fieldText}>{format(date, "EEE, d MMM yyyy")}</Text>
-          </Pressable>
-          {showPicker ? (
-            <DateTimePicker
-              value={date}
-              mode="date"
-              display={Platform.OS === "ios" ? "inline" : "default"}
-              maximumDate={new Date()}
-              onChange={(event, selected) => {
-                if (Platform.OS === "android") setShowPicker(false);
-                if (selected) setDate(selected);
-              }}
-            />
-          ) : null}
+          {Platform.OS === "web" ? (
+            React.createElement("input", {
+              type: "date",
+              value: format(date, "yyyy-MM-dd"),
+              max: format(new Date(), "yyyy-MM-dd"),
+              onChange: (e) => e.target.value && setDate(new Date(e.target.value + "T12:00:00")),
+              style: {
+                height: 52,
+                border: "none",
+                borderRadius: 14,
+                padding: "0 16px",
+                fontSize: 15,
+                backgroundColor: "#fff",
+                color: "#12141A",
+                fontFamily: "inherit",
+              },
+            })
+          ) : (
+            <>
+              <Pressable style={styles.field} onPress={() => setShowPicker((s) => !s)}>
+                <Feather name="calendar" size={18} color={colors.muted} />
+                <Text style={styles.fieldText}>{format(date, "EEE, d MMM yyyy")}</Text>
+              </Pressable>
+              {showPicker && DateTimePicker ? (
+                <DateTimePicker
+                  value={date}
+                  mode="date"
+                  display={Platform.OS === "ios" ? "inline" : "default"}
+                  maximumDate={new Date()}
+                  onChange={(event, selected) => {
+                    if (Platform.OS === "android") setShowPicker(false);
+                    if (selected) setDate(selected);
+                  }}
+                />
+              ) : null}
+            </>
+          )}
 
-          {/* Note */}
           <Text style={styles.label}>Note (optional)</Text>
           <View style={styles.field}>
             <Feather name="edit-3" size={18} color={colors.muted} />
@@ -160,6 +190,7 @@ export default function AddTransaction() {
         </ScrollView>
 
         <View style={styles.footer}>
+          {error ? <Text style={styles.error}>{error}</Text> : null}
           <Button
             title={type === "expense" ? "Save expense" : "Save income"}
             onPress={onSave}
@@ -182,7 +213,7 @@ const styles = StyleSheet.create({
   toggleText: { fontSize: 15, fontWeight: "700", color: colors.muted },
   amountWrap: { flexDirection: "row", alignItems: "center", justifyContent: "center", marginVertical: 26 },
   currency: { fontSize: 38, fontWeight: "800", marginRight: 6 },
-  amountInput: { fontSize: 52, fontWeight: "800", minWidth: 80, textAlign: "center" },
+  amountInput: { fontSize: 52, fontWeight: "800", width: 200, textAlign: "left", padding: 0 },
   label: { fontSize: 13, fontWeight: "700", color: colors.muted, marginTop: 18, marginBottom: 10 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   catItem: {
@@ -206,5 +237,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   fieldText: { fontSize: 15, color: colors.text },
-  footer: { padding: 20, paddingTop: 8 },
+  footer: { padding: 20, paddingTop: 8, gap: 10 },
+  error: { color: colors.expense, fontSize: 14, fontWeight: "600", textAlign: "center" },
 });
