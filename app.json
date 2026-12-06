@@ -22,7 +22,7 @@
     },
     "web": {
       "favicon": "./assets/image.png",
-      "output": "static"
+      "output": "single"
     },
     "plugins": [
       "@react-native-community/datetimepicker",

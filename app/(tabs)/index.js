@@ -4,7 +4,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { isSameMonth } from "date-fns";
-import Animated, { FadeInDown } from "react-native-reanimated";
 import { useAuth } from "../../context/AuthContext";
 import { useTransactions, useConfirmDelete } from "../../hooks/useTransactions";
 import { totals, expensesByCategory } from "../../utils/format";
@@ -58,11 +57,11 @@ export default function Home() {
           <ActivityIndicator style={{ marginTop: 60 }} color={colors.primary} />
         ) : (
           <>
-            <Animated.View entering={FadeInDown.delay(0).springify()}>
+            <View>
               <BalanceCard balance={balance} income={income} expense={expense} />
-            </Animated.View>
+            </View>
 
-            <Animated.View entering={FadeInDown.delay(80).springify()} style={styles.shortcuts}>
+            <View style={styles.shortcuts}>
               <Pressable
                 style={[styles.shortcut, { backgroundColor: colors.text }]}
                 onPress={() => router.push({ pathname: "/add-transaction", params: { type: "expense" } })}
@@ -77,15 +76,15 @@ export default function Home() {
                 <Feather name="plus-circle" size={20} color={colors.income} />
                 <Text style={[styles.shortcutText, { color: colors.income }]}>Add income</Text>
               </Pressable>
-            </Animated.View>
+            </View>
 
-            <Animated.View entering={FadeInDown.delay(160).springify()} style={styles.card}>
+            <View style={styles.card}>
               <Text style={styles.cardTitle}>Spending breakdown</Text>
               <Text style={styles.cardSub}>This month</Text>
               <SpendingDonut data={breakdown} total={monthTotal} />
-            </Animated.View>
+            </View>
 
-            <Animated.View entering={FadeInDown.delay(240).springify()}>
+            <View>
               <View style={styles.sectionRow}>
                 <Text style={styles.cardTitle}>Recent transactions</Text>
                 <Pressable onPress={() => router.push("/expenses")} hitSlop={10}>
@@ -99,7 +98,7 @@ export default function Home() {
               ) : (
                 recent.map((tx) => <TransactionItem key={tx.$id} tx={tx} onLongPress={() => confirmDelete(tx)} />)
               )}
-            </Animated.View>
+            </View>
           </>
         )}
       </ScrollView>
