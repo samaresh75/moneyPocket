@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/image.png",
     "scheme": "moneypocket",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.samaresh.moneypocket"
