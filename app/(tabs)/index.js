@@ -46,7 +46,7 @@ export default function Home() {
         <View style={styles.header}>
           <View>
             <Text style={styles.hello}>{greeting()},</Text>
-            <Text style={styles.name}>{firstName} 👋</Text>
+            <Text style={styles.name}>{firstName}</Text>
           </View>
           <Pressable onPress={() => router.push("/profile")} style={styles.avatar}>
             <Text style={styles.avatarText}>{firstName[0]?.toUpperCase()}</Text>
