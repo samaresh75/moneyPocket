@@ -1,6 +1,6 @@
 import { View, Pressable, StyleSheet } from "react-native";
 import { Tabs, router } from "expo-router";
-import Feather from "../components/Icon";
+import Feather from "../../components/Icon";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import { colors, shadow } from "../../theme";

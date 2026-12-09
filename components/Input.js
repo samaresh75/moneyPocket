@@ -1,5 +1,5 @@
 import { View, TextInput, StyleSheet } from "react-native";
-import Feather from "../components/Icon";
+import Feather from "./Icon";
 import { colors, radius } from "../theme";
 
 export default function Input({ icon, style, ...props }) {

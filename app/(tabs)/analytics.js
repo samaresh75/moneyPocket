@@ -3,7 +3,7 @@ import { ScrollView, View, Text, Pressable, ActivityIndicator, StyleSheet, useWi
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar } from "react-native-calendars";
 import { BarChart } from "react-native-gifted-charts";
-import Feather from "../components/Icon";
+import Feather from "../../components/Icon";
 import { format, isSameMonth, parseISO, startOfMonth, subMonths } from "date-fns";
 import { useTransactions, useConfirmDelete } from "../../hooks/useTransactions";
 import { compact, dayKey, expensesByCategory, money, totals } from "../../utils/format";

@@ -1,7 +1,7 @@
 import {View, Text, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useQueryClient } from "@tanstack/react-query";
-import Feather from "../components/Icon";
+import Feather from "../../components/Icon";
 import { useAuth } from "../../context/AuthContext";
 import { useTransactions } from "../../hooks/useTransactions";
 import { colors, radius, shadow } from "../../theme";

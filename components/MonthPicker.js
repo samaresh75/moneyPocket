@@ -1,5 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import Feather from "../components/Icon";
+import Feather from "./Icon";
 import * as Haptics from "expo-haptics";
 import { addMonths, subMonths, format, isSameMonth, startOfMonth } from "date-fns";
 import { colors, radius } from "../theme";
