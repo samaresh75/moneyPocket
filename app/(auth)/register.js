@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Text } from "react-native";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import AuthShell from "../../components/AuthShell";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
@@ -22,8 +22,11 @@ export default function Register() {
     setError("");
     try {
       await register(name.trim(), email.trim(), password);
+      // Account created (no session yet): send the user to the login page.
+      router.replace({ pathname: "/login", params: { registered: "1" } });
     } catch (e) {
       setError(e?.message || "Could not create account.");
+    } finally {
       setLoading(false);
     }
   };
