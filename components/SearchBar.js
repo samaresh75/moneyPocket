@@ -1,5 +1,5 @@
 import { View, TextInput, Pressable, StyleSheet } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import Feather from "../components/Icon";
 import { colors, radius, shadow } from "../theme";
 
 export default function SearchBar({ value, onChangeText, placeholder = "Search transactions" }) {

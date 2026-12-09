@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { Feather } from "@expo/vector-icons";
+import Feather from "../components/Icon";
 import { money } from "../utils/format";
 import { radius } from "../theme";
 

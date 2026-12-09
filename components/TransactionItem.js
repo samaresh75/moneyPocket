@@ -1,5 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import Feather from "../components/Icon";
 import { format } from "date-fns";
 import { colors, getCategory, radius, shadow } from "../theme";
 import { money } from "../utils/format";

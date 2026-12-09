@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
-import { Feather } from "@expo/vector-icons";
+import Feather from "../components/Icon";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const MAX_W = 480; // content column width on tablets and web

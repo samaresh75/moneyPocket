@@ -1,5 +1,5 @@
 // Run once from the project root:  node scripts/use-svg-icons.js
-// Replaces: import { Feather } from "@expo/vector-icons";
+// Replaces: import Feather from "../components/Icon";
 // with:     import Feather from "<relative path>/components/Icon";
 const fs = require("fs");
 const path = require("path");

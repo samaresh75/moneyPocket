@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import Feather from "../components/Icon";
 import { colors } from "../theme";
 
 export default function EmptyState({ icon = "inbox", title, subtitle }) {
