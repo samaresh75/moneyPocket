@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { ScrollView, View, Text, Pressable, RefreshControl, ActivityIndicator, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import Feather from "../components/Icon";
+import { Feather } from "@expo/vector-icons";
 import { isSameMonth } from "date-fns";
 import { useAuth } from "../../context/AuthContext";
 import { useTransactions, useConfirmDelete } from "../../hooks/useTransactions";
