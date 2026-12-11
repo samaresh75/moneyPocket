@@ -22,7 +22,7 @@ export default function Register() {
     setError("");
     try {
       await register(name.trim(), email.trim(), password);
-      // Account created (no session yet): send the user to the login page.
+      
       router.replace({ pathname: "/login", params: { registered: "1" } });
     } catch (e) {
       setError(e?.message || "Could not create account.");
